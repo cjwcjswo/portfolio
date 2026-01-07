@@ -23,7 +23,7 @@ export default {
         'slate-dark': '#0f172a',
       },
       fontFamily: {
-        'mono': ['JetBrains Mono', 'monospace'],
+        'mono': ['JetBrains Mono', 'D2Coding', 'monospace'],
         'sans': ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
       },
     },
