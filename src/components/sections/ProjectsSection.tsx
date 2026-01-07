@@ -13,7 +13,7 @@ export default function ProjectsSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-mono text-accent-keyword mb-4">Featured Projects</h2>
+          <h2 className="text-4xl font-mono text-white mb-4">Featured Projects</h2>
           <p className="text-text-secondary">Problem - Solution - Tech - Result</p>
         </motion.div>
 

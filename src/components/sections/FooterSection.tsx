@@ -15,7 +15,7 @@ export default function FooterSection() {
           transition={{ duration: 0.5 }}
           className="text-center space-y-6"
         >
-          <h2 className="text-2xl font-mono text-accent-keyword">Contact</h2>
+          <h2 className="text-2xl font-mono text-white">Contact</h2>
           <div className="flex flex-wrap justify-center gap-6">
             <a
               href={`mailto:${profile.contact.email}`}

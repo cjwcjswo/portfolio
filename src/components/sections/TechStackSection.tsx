@@ -13,7 +13,7 @@ export default function TechStackSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl font-mono text-accent-keyword mb-4">Tech Stack</h2>
+          <h2 className="text-4xl font-mono text-white mb-4">Tech Stack</h2>
           <p className="text-text-secondary">System Status</p>
         </motion.div>
 

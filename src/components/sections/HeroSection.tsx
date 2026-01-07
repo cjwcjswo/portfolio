@@ -37,7 +37,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6 }}
           className="text-center space-y-4"
         >
-          <h1 className="text-5xl md:text-6xl font-mono text-accent-keyword">
+          <h1 className="text-5xl md:text-6xl font-mono text-white">
             {resumeData.profile.engName}
           </h1>
           <p className="text-2xl md:text-3xl font-mono text-accent">

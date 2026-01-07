@@ -73,14 +73,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="border-b border-border pb-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-mono text-accent-keyword">{project.name}</h2>
+            <h2 className="text-2xl font-mono text-white">{project.name}</h2>
             <p className="mt-1">
-              <span className="font-mono text-[#4EC9B0]">{project.role}</span>
+              <span className="font-mono text-[#5FB3A8]">{project.role}</span>
               <span className="text-text-secondary mx-2">•</span>
-              <span className="font-mono text-[#569CD6]">{project.projectPeriod}</span>
+              <span className="font-mono text-[#6B9BD1]">{project.projectPeriod}</span>
             </p>
           </div>
-          <span className="inline-block px-3 py-1 bg-accent/20 text-accent rounded font-mono text-sm">
+          <span className="inline-block px-3 py-1 bg-[#5FB3A8]/20 text-[#5FB3A8] rounded font-mono text-sm">
             {project.concept}
           </span>
         </div>

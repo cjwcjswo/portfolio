@@ -20,7 +20,7 @@ export default function OpenSourceSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-mono text-accent-keyword mb-4">Open Source & R&D</h2>
+          <h2 className="text-4xl font-mono text-white mb-4">Open Source & R&D</h2>
           <p className="text-text-secondary">Code Quality & Tooling</p>
         </motion.div>
 
