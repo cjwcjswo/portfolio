@@ -1,0 +1,247 @@
+{
+  "education": [
+      {
+          "major": "정보통신공학(주) / 컴퓨터공학(부) 학사",
+          "name": "한국외국어대학교",
+          "period": "2011.03 - 2018.02"
+      }
+  ],
+  "introduction": {
+      "catchphrase": "막힘없는 개발 환경에서 끊김 없는 플레이 경험이 탄생한다고 생각합니다.",
+      "description": [
+          "2017년부터 컴투스에서 근무하며 소셜 게임부터 대규모 MMORPG까지 다양한 라이브 서비스를 경험했습니다.",
+          "지난 8년간 쌓아온 경험을 바탕으로, 특정 직책에 구애받지 않고 프로젝트의 성공을 위해 필요한 역할을 유연하게 수행하는 '목적 지향적 개발자'입니다.",
+          "단순히 기능을 구현하는 것을 넘어, '왜(Why)'를 고민하고 '어떻게(How)' 최적화할지 설계하는 과정을 즐깁니다."
+      ]
+  },
+  "profile": {
+      "channels": {
+          "blog": "https://cjwoov.tistory.com",
+          "github": "https://github.com/cjwcjswo",
+          "portfolio": "https://cjwcjswo.github.io/portfolio"
+      },
+      "contact": {
+          "email": "chlwlsdn37@gmail.com",
+          "phone": "010-4142-3799"
+      },
+      "engName": "CHOI JINWOO",
+      "name": "최진우",
+      "title": "Game Server Architect"
+  },
+  "skills": {
+      "Database": [
+          "MySQL",
+          "Redis",
+          "PostgreSQL"
+      ],
+      "DevOps": [
+          "Docker",
+          "Jenkins",
+          "AWS",
+          "Fluentd",
+          "Elasticsearch",
+          "Kibana"
+      ],
+      "Languages": [
+          "C++",
+          "Python",
+          "Golang",
+          "PHP",
+          "C#"
+      ],
+      "Tools": [
+          "Jira",
+          "Confluence",
+          "Git",
+          "JetBrains IDE"
+      ]
+  },
+  "workExperience": [
+      {
+          "caseStudies": [
+              {
+                  "category": "Migration",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/zenonia/migration_problem_oom_graph.png",
+                          "text": "수십만 유저의 JSON 포맷 데이터를 단일 스레드로 이관 시 12시간 이상 소요되었으며, 객체 생성 오버헤드로 인한 메모리 부족(OOM) 현상이 빈번하게 발생함."
+                      },
+                      "result": {
+                          "image": "/assets/images/zenonia/migration_result_time_comparison.png",
+                          "text": "데이터 처리 속도 500% 향상 및 최종 점검 시간 70% 단축(12시간 → 3.5시간). OOM 문제를 완벽히 해결하고 데이터 유실 0건 달성."
+                      },
+                      "solution": {
+                          "image": "/assets/images/zenonia/migration_solution_architecture.png",
+                          "text": "Python Multiprocessing 모듈을 활용하여 병렬 처리 워커(Worker)를 구축하고, 중간 변환 과정 없이 'Raw INSERT Query' 문자열로 변환하여 타겟 DB에 직접 주입하는 Producer-Consumer 큐 시스템을 설계함."
+                      },
+                      "thinking": {
+                          "image": "/assets/images/zenonia/migration_thinking_gil_vs_mp.png",
+                          "text": "Python의 GIL(Global Interpreter Lock) 제약을 넘어 CPU 자원을 100% 활용할 방법은 없을까? 또한, DB가 가장 빠르게 처리할 수 있는 형태인 'Raw SQL'을 직접 전송한다면 오버헤드를 없앨 수 있지 않을까?"
+                      }
+                  },
+                  "title": "서버 통합/이전 자동화 파이프라인"
+              },
+              {
+                  "category": "Architecture",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/zenonia/jobqueue_problem_deadlock_diagram.png",
+                          "text": "MMORPG 특성상 수많은 유저가 동시에 아이템을 강화하거나 거래할 때, DB Lock 경합(Contention)으로 인한 성능 저하와 데드락(Deadlock) 위험이 존재함."
+                      },
+                      "result": {
+                          "image": "/assets/images/zenonia/jobqueue_result_stability.png",
+                          "text": "아이템 복사 및 증발 버그 '0건' 달성. Lock-Free 구조를 통해 데드락을 원천 차단하고 서버 처리량(Throughput)을 극대화함."
+                      },
+                      "solution": {
+                          "image": "/assets/images/zenonia/jobqueue_solution_flow.png",
+                          "text": "유저마다 고유한 Job Queue를 할당하여 모든 아이템 관련 요청(강화, 제작 등)을 단일 스레드(Worker)가 순차 처리하도록 설계. 중요도에 따라 Memory Write-Back(사냥)과 DB Write-Through(강화) 전략을 혼용함."
+                      },
+                      "thinking": {
+                          "image": "/assets/images/zenonia/jobqueue_thinking_actor_model.png",
+                          "text": "Lock을 사용해 동시성을 제어하면 Context Switching 비용이 너무 크다. 유저별로 작업을 순차적으로 처리하면서도 병렬성을 유지할 수 있는 'Actor Model' 패턴이 적합하지 않을까?"
+                      }
+                  },
+                  "title": "Job Queue 기반 아이템 트랜잭션 시스템"
+              },
+              {
+                  "category": "Design Pattern",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/zenonia/objective_problem_coupling.png",
+                          "text": "퀘스트, 업적, 도감 등 다양한 콘텐츠가 몬스터 사냥 로직에 강하게 결합(Coupling)되어 있어, 콘텐츠 추가 시마다 핵심 전투 코드를 수정해야 하는 리스크가 큼."
+                      },
+                      "result": {
+                          "image": null,
+                          "text": "신규 시즌 패스나 이벤트 미션 추가 시 기존 코드 수정 없이 설정만으로 개발 가능해짐. 개발 생산성 향상 및 사이드 이펙트 최소화."
+                      },
+                      "solution": {
+                          "image": "/assets/images/zenonia/objective_solution_diagram.png",
+                          "text": "전투 시스템은 단순히 '이벤트(MonsterKilled)'만 발행(Publish)하고, 퀘스트/업적 시스템이 이를 구독(Subscribe)하여 처리하는 CommonObjective 시스템을 구축함."
+                      },
+                      "thinking": {
+                          "image": "/assets/images/zenonia/objective_thinking_observer.png",
+                          "text": "핵심 전투 로직은 건드리지 않고, 새로운 콘텐츠가 추가될 때 '알아서' 반응하게 만들 수는 없을까? 옵저버 패턴(Observer Pattern)을 도입하여 의존성을 역전시키자."
+                      }
+                  },
+                  "title": "Event-Driven CommonObjective 시스템"
+              }
+          ],
+          "company": "컴투스 (Com2uS)",
+          "id": "zenonia",
+          "period": "2017.12 - 2025.12",
+          "projectName": "제노니아 : 크로노브레이크",
+          "projectPeriod": "2020.08 - 2025.12",
+          "role": "Senior Server Developer",
+          "summary": "MMORPG 핵심 콘텐츠 시스템 전담 개발 및 라이브 서비스 안정화",
+          "techStack": [
+              "C++",
+              "Job Queue",
+              "Actor Model",
+              "Python",
+              "MySQL",
+              "Redis"
+          ]
+      },
+      {
+          "caseStudies": [
+              {
+                  "category": "Network",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/dancevil/socket_problem_http_limit.png",
+                          "text": "기존 PHP 웹 서버(HTTP)로는 실시간 채팅과 캐릭터 이동 동기화를 구현하기 어려웠으며, JSON 통신은 모바일 환경에서 데이터 패킷 사이즈가 너무 컸음."
+                      },
+                      "result": {
+                          "image": "/assets/images/dancevil/socket_result_packet_size.png",
+                          "text": "실시간 유저 인터랙션 구현 성공. JSON 대비 패킷 사이즈를 획기적으로 줄여 네트워크 비용 절감 및 클라이언트 반응 속도 개선."
+                      },
+                      "solution": {
+                          "image": "/assets/images/dancevil/socket_solution_structure.png",
+                          "text": "Golang을 도입하여 고성능 소켓 서버를 신규 구축하고, 통신 프로토콜을 Google Protobuf로 전면 교체하여 바이너리 통신 환경을 조성함."
+                      },
+                      "thinking": {
+                          "image": "/assets/images/dancevil/socket_thinking_json_vs_proto.png",
+                          "text": "실시간성을 위해 Persistent Connection(Socket)이 필요하다. 또한, 네트워크 대역폭 비용을 줄이기 위해 직렬화 효율이 높은 바이너리 포맷이 필수적이다."
+                      }
+                  },
+                  "title": "Golang 소켓 서버 및 Protobuf 도입"
+              },
+              {
+                  "category": "Architecture",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/dancevil/translation_problem_blocking.png",
+                          "text": "Google Translation API 호출 시 발생하는 네트워크 지연(Latency)이 메인 게임 루프를 블로킹(Blocking)하여 전체 유저에게 렉을 유발함."
+                      },
+                      "result": {
+                          "image": "/assets/images/dancevil/translation_result_response_time.png",
+                          "text": "메인 서버의 블로킹 이슈 완전 해결. 캐싱을 통해 중복 API 호출 비용을 절감하고 응답 속도를 개선함."
+                      },
+                      "solution": {
+                          "image": "/assets/images/dancevil/translation_solution_redis_flow.png",
+                          "text": "번역 요청을 Redis Queue에 Push하고, 별도의 Golang 번역 서버가 Pop하여 처리하는 Producer-Consumer 구조를 구축. 동일 문장은 Redis Caching을 적용함."
+                      },
+                      "thinking": {
+                          "image": "/assets/images/dancevil/translation_thinking_async.png",
+                          "text": "외부 API 의존성 때문에 메인 로직이 멈추면 안 된다. 번역 같은 부가 기능은 비동기로 처리하고, 결과가 왔을 때 클라이언트에 알려주면 되지 않을까?"
+                      }
+                  },
+                  "title": "실시간 번역 마이크로서비스 (Microservice)"
+              }
+          ],
+          "company": "컴투스 (Com2uS)",
+          "id": "dancevil",
+          "period": "2018.08 - 2020.08",
+          "projectName": "댄스빌 (Dancevil)",
+          "projectPeriod": "2019.01 - 2020.08",
+          "role": "Backend & DevOps Engineer (Socket Lead)",
+          "summary": "실시간 콘텐츠를 위한 소켓 서버 구축 및 DevOps 환경 조성",
+          "techStack": [
+              "Golang",
+              "Protobuf",
+              "Redis",
+              "Docker",
+              "Jenkins"
+          ]
+      },
+      {
+          "caseStudies": [
+              {
+                  "category": "Open Source",
+                  "ptsr": {
+                      "problem": {
+                          "image": "/assets/images/central/dbunit_problem_ecosystem.png",
+                          "text": "2019년 당시 Golang 생태계에는 Java의 DbUnit처럼 DB 상태를 기반으로 정교하게 테스트할 수 있는 라이브러리가 부족하여 TDD 적용이 어려웠음."
+                      },
+                      "result": {
+                          "image": "/assets/images/central/dbunit_result_github_card.png",
+                          "text": "사내 프로젝트에 도입하여 복잡한 쿼리 로직의 정합성을 자동화된 테스트로 검증 가능해짐. Github에 오픈소스로 공개."
+                      },
+                      "solution": {
+                          "image": "/assets/images/central/dbunit_solution_code_snippet.png",
+                          "text": "Reflection을 활용하여 테스트 전후의 DB 데이터를 스냅샷으로 저장하고 비교하는 `AssertTableData` 기능을 포함한 `dbunit` 라이브러리를 직접 개발함."
+                      },
+                      "thinking": {
+                          "image": null,
+                          "text": "안정성이 생명인 서버 개발에서 DB 테스트는 필수다. Java DbUnit의 철학(Setup -> Execute -> Verify Snapshot)을 Go 언어 특성에 맞게 포팅해보자."
+                      }
+                  },
+                  "title": "dbunit: Golang DB 테스팅 툴 개발"
+              }
+          ],
+          "company": "컴투스 (Com2uS)",
+          "id": "central",
+          "period": "2017.12 - 2020.07",
+          "projectName": "센트럴 서버팀 (R&D)",
+          "projectPeriod": "2017.12 - 2020.07",
+          "role": "R&D Engineer",
+          "summary": "사내 공용 서버 기술 연구 및 기반 라이브러리 개발",
+          "techStack": [
+              "C++",
+              "Boost.Asio",
+              "Golang",
+              "nGrinder"
+          ]
+      }
+  ]
+}
